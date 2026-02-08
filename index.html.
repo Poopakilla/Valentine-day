@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saint-Valentin 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: #ffe6f0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    color: #ff1a75;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.2em;
+    margin-bottom: 0.5em;
+  }
+
+  p {
+    font-size: 1.5em;
+    margin-bottom: 2em;
+  }
+
+  button {
+    font-size: 1.2em;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: #ff4da6;
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #noBtn {
+    position: absolute;
+  }
+
+  #message {
+    display: none;
+    font-size: 1.3em;
+    margin-top: 20px;
+    z-index: 1;
+  }
+
+  /* Styles pour les cœurs */
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Salut chouchou 💖</h1>
+<p>Aujourd’hui, j’ai une question très importante… 🥰<br>
+Veux-tu être ma partenaire pour célébrer la Saint-Valentin cette année ?</p>
+
+<div>
+  <button id="yesBtn">Oui</button>
+  <button id="noBtn">Non</button>
+</div>
+
+<div id="message">
+  Super ! Je te propose un brunch romantique à la maison en toute simplicité ou à l’extérieur où tu le souhaites à la date de ton choix pour fêter la Saint-Valentin ❤️
+</div>
+
+<script>
+  const colors = ['#ff1a75','#ff4da6','#ff66b2','#ff99cc','#ffb3d9'];
+
+  // Cœurs qui tombent continuellement
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (10 + Math.random() * 30) + 'px';
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }
+  setInterval(createHeart, 300);
+
+  // Bouton "Non" qui fuit
+  const noBtn = document.getElementById('noBtn');
+  noBtn.addEventListener('mouseover', () => {
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+  });
+
+  // Explosion de cœurs
+  function explodeHearts(x, y) {
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '💖';
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      heart.style.fontSize = (10 + Math.random() * 25) + 'px';
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.transition = 'all 1s ease';
+      document.body.appendChild(heart);
+
+      const angle = Math.random() * 2 * Math.PI;
+      const distance = 100 + Math.random() * 100;
+      const destX = x + distance * Math.cos(angle);
+      const destY = y + distance * Math.sin(angle);
+
+      setTimeout(() => {
+        heart.style.transform = `translate(${destX - x}px, ${destY - y}px) scale(0.5)`;
+        heart.style.opacity = 0;
+      }, 50);
+
+      setTimeout(() => heart.remove(), 1100);
+    }
+  }
+
+  // Bouton "Oui"
+  const yesBtn = document.getElementById('yesBtn');
+  yesBtn.addEventListener('click', (e) => {
+    const rect = yesBtn.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    explodeHearts(x, y);
+    document.getElementById('message').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
